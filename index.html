@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GangwarTal — Rental Estimate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="GangwarTal home">
+      <span class="brand-mark">G</span>
+      <span>GangwarTal</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a class="active" href="#" data-i18n="navEstimate">Estimate</a>
+      <a href="#equipment" data-i18n="navEquipment">Equipment</a>
+      <a href="#summary" data-i18n="navSummary">Summary</a>
+    </nav>
+    <label class="language-picker">
+      <span class="visually-hidden" data-i18n="languageLabel">Language</span>
+      <select id="languageSelect" aria-label="Language">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+      </select>
+    </label>
+    <button class="icon-button" type="button" aria-label="Notifications">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow" data-i18n="newEstimate">NEW ESTIMATE</p>
+        <h1 data-i18n="calculator">Rental Calculator</h1>
+      </div>
+      <button class="reset-button" id="resetButton" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span data-i18n="reset">Reset</span>
+      </button>
+    </section>
+
+    <section class="workspace">
+      <div class="equipment-panel" id="equipment">
+        <div class="panel-heading">
+          <div>
+            <h2 data-i18n="equipment">Equipment</h2>
+            <p data-i18n="equipmentHelp">Add quantity, rental days and daily price.</p>
+          </div>
+          <span class="item-count"><strong id="itemCount">10</strong> <span id="itemWord">items</span></span>
+        </div>
+
+        <div class="table">
+          <div class="table-header">
+            <span data-i18n="item">Item</span>
+            <span data-i18n="quantity">Quantity</span>
+            <span data-i18n="rentalDays">Rental Days</span>
+            <span data-i18n="price">Price</span>
+          </div>
+          <div id="equipmentRows"></div>
+        </div>
+      </div>
+
+      <aside class="summary-card" id="summary">
+        <div class="summary-heading">
+          <div>
+            <p class="eyebrow" data-i18n="estimate">ESTIMATE</p>
+            <h2 data-i18n="costSummary">Cost summary</h2>
+          </div>
+          <span class="status" data-i18n="draft">Draft</span>
+        </div>
+
+        <div class="grand-total">
+          <span data-i18n="grandTotal">Grand total</span>
+          <strong id="grandTotal">₹0</strong>
+        </div>
+
+        <h3 class="breakdown-title" data-i18n="individualCosts">Individual costs</h3>
+        <div class="summary-list" id="summaryList"></div>
+
+        <button class="save-button" id="saveButton" type="button">
+          <span data-i18n="saveEstimate">Save estimate</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </aside>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" data-i18n="saved">Estimate saved</div>
+  <script src="script.js"></script>
+</body>
+</html>
